@@ -33,6 +33,11 @@ def check(text: str) -> None:
     for needle in ("Milo", "seed 42", "S1:", "S2:", "S3:"):
         if needle not in text:
             raise ValueError(f"entry is missing required element: {needle}")
+    # The three locks the judge weighs must each have their own section:
+    # character lock, sound lock, and the prompt template carrying quality.
+    for section in ("CHARACTER:", "SOUND:", "TEMPLATE:", "CARRY:"):
+        if section not in text:
+            raise ValueError(f"entry is missing required section: {section}")
 
 
 def main(argv: list[str]) -> int:
